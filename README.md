@@ -1,19 +1,34 @@
-# The ₹10 Samosa 🥟
+# The ₹10 Samosa — Party Court (v5)
 
-A six-chapter browser comedy adventure from The Useless Court — one samosa, an unnecessary court case, and an escalating series of bad decisions.
+[Play the game](https://shindesejal.github.io/the-10-rupee-samosa/) · [Python Party Court](https://shindesejal.github.io/the-10-rupee-samosa/party.html)
 
-**Play:** https://shindesejal.github.io/the-10-rupee-samosa/
+A comedy court and chase game, now with a reusable Python game engine. The original six-chapter story, courtroom voices and arcade chase remain playable.
 
-## What's in the game?
-- Market chase and courthouse chase, with keyboard and touch controls.
-- Interactive courtroom objections, jail comedy and a chai-making challenge.
-- A chaos score, spoken dialogue, breaking-news reports and multiple endings.
-- A custom courtroom mode and standalone arcade chase.
+## New in v5
 
-## Controls
-A/D or Left/Right to change lanes, Space/Up to jump, Down to slide, P to pause. Touch controls are also available.
+- Play a police officer, lawyer, culprit or judge across three randomized rounds. Python bots fill the remaining roles.
+- The same pure-Python engine runs via Pyodide in the browser and FastAPI on a server.
+- Real multiplayer via WebSockets with server-side role/turn validation, revision checks, isolated room state and per-room asyncio locks.
+- SQLite leaderboard, async database execution, typed dataclasses, enums, deterministic random generation, and unit tests.
+- Browser speech synthesis for new dialogue. Procedural comedy, not an LLM; no API key needed.
 
-## Development
-This is a dependency-free static HTML, CSS and JavaScript project. Serve the root directory locally with `python -m http.server 8000` and open http://localhost:8000. The deployed copy bundles its images and audio locally into CSS and assets.js; the original editable project, with separate media files, is included in `source-project.zip`.
+## Run Python multiplayer locally
 
-The game features original pre-rendered AI artwork, synthesized character voices and a custom Canvas perspective renderer. The fictional cases are deliberately absurd and intended only as entertainment.
+Python 3.10+:
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+# macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest -v test_engine
+uvicorn server:app --host 0.0.0.0 --port 8000
+```
+
+Open http://localhost:8000/party.html. Create a room, choose a role, and join it from other tabs or devices using the server's reachable address. Start the trial when friends have joined. Room state is ephemeral and currently uses one worker; scores persist in SQLite for the life of the database file.
+
+## Public multiplayer
+
+GitHub Pages serves static files only. To enable real multiplayer, deploy this repo as a Python web service (a sample Render blueprint is included; provider availability and pricing may change). Use the HTTPS service URL in Party Court and share the room invite. No hosted backend is included by default. Solo Python mode downloads Pyodide from a public CDN the first time you play.
+
+Original v4 source and audio are available in [source-project.zip](source-project.zip).
